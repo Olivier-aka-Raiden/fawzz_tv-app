@@ -57,6 +57,14 @@ export async function GET(): Promise<Response> {
 
 // POST → save tracking data
 export async function POST(request: Request): Promise<Response> {
+  // Opt in only after the tracking writer has been authenticated.
+  if (process.env.SUBABIKE_TRACKING_WRITES_ENABLED !== 'true') {
+    return new Response(
+      JSON.stringify({ ok: false, error: 'Tracking writes are disabled' }),
+      { status: 403, headers: CORS_HEADERS },
+    );
+  }
+
   try {
     const redis = getRedis();
     if (!redis) {

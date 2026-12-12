@@ -9,7 +9,7 @@
  *
  * Setup: Install the Upstash Redis integration from Vercel Marketplace:
  *   https://vercel.com/marketplace?category=storage&search=redis
- * The integration auto-sets fawzztv_KV_REST_API_URL and fawzztv_KV_REST_API_TOKEN.
+ * The integration auto-sets FAWZZTV_KV_REST_API_URL and FAWZZTV_KV_REST_API_TOKEN.
  */
 
 import { Redis } from '@upstash/redis';
@@ -18,8 +18,8 @@ import { Redis } from '@upstash/redis';
 let _redis: Redis | null | undefined;
 function getRedis(): Redis | null {
   if (_redis !== undefined) return _redis;
-  const url = process.env.fawzztv_KV_REST_API_URL;
-  const token = process.env.fawzztv_KV_REST_API_TOKEN;
+  const url = process.env.FAWZZTV_KV_REST_API_URL;
+  const token = process.env.FAWZZTV_KV_REST_API_TOKEN;
   _redis = url && token ? new Redis({ url, token }) : null;
   return _redis;
 }
